@@ -1,0 +1,243 @@
+{
+  "name": "ltd-hub",
+  "displayName": "LTD Hub — Portal do Aluno",
+  "description": "Extensão oficial do LTD (Laboratório de Tecnologia e Desenvolvimento) para gerenciamento de projetos, repositórios GitHub e progresso acadêmico diretamente no VS Code.",
+  "version": "1.0.0",
+  "publisher": "ltd-estacio",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers",
+    "Education"
+  ],
+  "keywords": [
+    "ltd",
+    "estácio",
+    "github",
+    "projetos",
+    "alunos"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f0a1e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ltd-estacio/ltd-hub-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ltd-estacio/ltd-hub-vscode/issues"
+  },
+  "homepage": "https://bizanalyticsai.com.br/solucoes/extensao-vscode",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ltdHub.login",
+        "title": "LTD Hub: Entrar",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "ltdHub.logout",
+        "title": "LTD Hub: Sair",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "ltdHub.openDashboard",
+        "title": "LTD Hub: Abrir Dashboard",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "ltdHub.openProjectDetail",
+        "title": "LTD Hub: Ver Projeto",
+        "icon": "$(project)"
+      },
+      {
+        "command": "ltdHub.openAnalytics",
+        "title": "LTD Hub: Ver Análise do Repositório",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "ltdHub.cloneRepo",
+        "title": "LTD Hub: Clonar Repositório",
+        "icon": "$(repo-clone)"
+      },
+      {
+        "command": "ltdHub.openInBrowser",
+        "title": "LTD Hub: Abrir no GitHub",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "ltdHub.refreshProjects",
+        "title": "LTD Hub: Atualizar Projetos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ltdHub.refreshRepositories",
+        "title": "LTD Hub: Atualizar Repositórios",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ltdHub.submitProject",
+        "title": "LTD Hub: Submeter Projeto",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "ltdHub.createIssue",
+        "title": "LTD Hub: Criar Issue",
+        "icon": "$(issues)"
+      },
+      {
+        "command": "ltdHub.syncAll",
+        "title": "LTD Hub: Sincronizar Tudo",
+        "icon": "$(sync)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ltdHub",
+          "title": "LTD Hub",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "ltdHub": [
+        {
+          "id": "ltd.profile",
+          "name": "Meu Perfil",
+          "icon": "$(account)",
+          "contextualTitle": "LTD Hub"
+        },
+        {
+          "id": "ltd.projects",
+          "name": "Meus Projetos",
+          "icon": "$(project)",
+          "contextualTitle": "LTD Hub"
+        },
+        {
+          "id": "ltd.repositories",
+          "name": "Repositórios LTD",
+          "icon": "$(repo)",
+          "contextualTitle": "LTD Hub"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "ltdHub.refreshProjects",
+          "when": "view == ltd.projects",
+          "group": "navigation"
+        },
+        {
+          "command": "ltdHub.submitProject",
+          "when": "view == ltd.projects",
+          "group": "navigation"
+        },
+        {
+          "command": "ltdHub.refreshRepositories",
+          "when": "view == ltd.repositories",
+          "group": "navigation"
+        },
+        {
+          "command": "ltdHub.openDashboard",
+          "when": "view == ltd.profile",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ltdHub.openProjectDetail",
+          "when": "viewItem == project",
+          "group": "inline"
+        },
+        {
+          "command": "ltdHub.cloneRepo",
+          "when": "viewItem == repository",
+          "group": "inline"
+        },
+        {
+          "command": "ltdHub.openInBrowser",
+          "when": "viewItem == repository",
+          "group": "inline"
+        },
+        {
+          "command": "ltdHub.openAnalytics",
+          "when": "viewItem == repository",
+          "group": "1_analytics"
+        },
+        {
+          "command": "ltdHub.createIssue",
+          "when": "viewItem == repository",
+          "group": "2_actions"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LTD Hub",
+      "properties": {
+        "ltdHub.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:4880/api/v1",
+          "description": "URL base da API do LTD (ex: http://localhost:4880/api/v1)"
+        },
+        "ltdHub.githubOrg": {
+          "type": "string",
+          "default": "ltd-estacio",
+          "description": "Organização no GitHub"
+        },
+        "ltdHub.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sincronizar automaticamente ao abrir o VS Code"
+        },
+        "ltdHub.syncIntervalMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 1440,
+          "description": "Intervalo de sincronização automática (minutos)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

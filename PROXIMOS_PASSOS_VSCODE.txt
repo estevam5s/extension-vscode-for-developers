@@ -1,0 +1,116 @@
+====================================================
+  LTD HUB — PRÓXIMOS PASSOS APÓS MIGRAÇÃO SQL
+  Data: 2026-03-22
+====================================================
+
+✅ CONCLUÍDO: Tabela user_api_keys criada com sucesso no Supabase.
+✅ CONCLUÍDO: API Key gerada para o admin.
+
+----------------------------------------------------
+  SUA API KEY (copie com cuidado):
+----------------------------------------------------
+
+  biz_dae505c025b5424669011e0933059b63938876ab07b971ab
+
+  ID do registro : afa9cc16-8516-4db0-837a-897656c5d4d5
+  Nome           : LTD Hub — VSCode Extension
+  Escopos        : read, analytics, ai, write
+  Criada em      : 2026-03-23 01:28:41
+
+----------------------------------------------------
+  PASSO 1 — ENTRAR NA EXTENSÃO DO VSCODE
+----------------------------------------------------
+
+  1. Abra o VS Code
+  2. Pressione Ctrl+Shift+P (ou Cmd+Shift+P no Mac)
+  3. Digite: LTD Hub: Entrar
+  4. Pressione Enter
+  5. Informe seu e-mail de admin quando solicitado
+  6. Cole a API Key acima quando solicitado
+  7. Aguarde a mensagem de sucesso
+
+----------------------------------------------------
+  PASSO 2 — VERIFICAR SE A EXTENSÃO ESTÁ ATIVA
+----------------------------------------------------
+
+  Após o login bem-sucedido você verá:
+  • Seu nome na barra de status inferior do VS Code
+  • O painel lateral "LTD Hub" na Activity Bar
+  • Três seções: Meu Perfil | Meus Projetos | Repositórios LTD
+
+----------------------------------------------------
+  PASSO 3 — TESTAR AS FUNCIONALIDADES
+----------------------------------------------------
+
+  Na Activity Bar (ícone LTD Hub), verifique:
+
+  [ ] Meu Perfil — exibe nome, e-mail, role: admin
+  [ ] Meus Projetos — lista projetos dos alunos
+  [ ] Repositórios LTD — lista repos da org ltd-estacio
+      → Clicar em um repo mostra gráficos de commits,
+        linguagens e contribuidores (Chart.js)
+
+  Comandos disponíveis via Ctrl+Shift+P:
+  • LTD Hub: Abrir Dashboard
+  • LTD Hub: Sincronizar Tudo
+  • LTD Hub: Ver Análise do Repositório
+  • LTD Hub: Clonar Repositório
+
+----------------------------------------------------
+  PASSO 4 — INSTALAR A EXTENSÃO (.vsix)
+----------------------------------------------------
+
+  O arquivo já gerado está em:
+    solucoes/extensions/vscode/ltd-hub-1.0.0.vsix
+
+  Para instalar:
+    code --install-extension solucoes/extensions/vscode/ltd-hub-1.0.0.vsix
+
+  Ou no VS Code:
+    Ctrl+Shift+P → "Extensions: Install from VSIX..."
+    → Selecione o arquivo ltd-hub-1.0.0.vsix
+
+----------------------------------------------------
+  PASSO 5 — GERENCIAR API KEYS (opcional)
+----------------------------------------------------
+
+  Como admin, você pode:
+  • Ver todas as keys:  GET /api/v1/me/keys
+  • Criar nova key:     POST /api/v1/me/keys  (body: { "name": "..." })
+  • Revogar key:        DELETE /api/v1/me/keys/{id}
+
+  Ou acesse o painel: /dashboard/api
+  (faça login como usuário comum para acessar o dashboard)
+
+----------------------------------------------------
+  SOLUÇÃO DE PROBLEMAS
+----------------------------------------------------
+
+  Erro "E-mail não corresponde à API Key":
+  → Use exatamente o mesmo e-mail cadastrado na tabela admins
+
+  Erro "API Key inválida":
+  → A key pode estar incorreta. Gere uma nova via SQL:
+    INSERT INTO public.user_api_keys (auth_user_id, name, key, scopes)
+    SELECT auth_user_id, 'Nova Key', 'biz_' || encode(gen_random_bytes(24), 'hex'),
+           ARRAY['read','analytics','ai','write']
+    FROM public.admins WHERE is_active = true AND auth_user_id IS NOT NULL
+    RETURNING key;
+
+  Erro de conexão:
+  → Verifique se o servidor Next.js está rodando: npm run dev
+  → A URL da API deve ser: http://localhost:3000/api/v1
+
+----------------------------------------------------
+  ARQUIVOS RELEVANTES
+----------------------------------------------------
+
+  Extensão:       solucoes/extensions/vscode/
+  Entry point:    solucoes/extensions/vscode/src/extension.ts
+  Auth service:   solucoes/extensions/vscode/src/services/auth.service.ts
+  API service:    solucoes/extensions/vscode/src/services/api.service.ts
+  API route /me:  app/api/v1/me/route.ts
+  Auth lib:       lib/api-auth.ts
+  Migration:      supabase/migrations/016_user_api_keys.sql
+
+====================================================
